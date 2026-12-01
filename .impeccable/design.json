@@ -1,0 +1,613 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T17:49:46.820190Z",
+  "title": "Design System: RECONNECT",
+  "extensions": {
+    "colorMeta": {
+      "forest": {
+        "role": "primary",
+        "displayName": "Forest",
+        "tonalRamp": [
+          "oklch(15% 0.03828 159.50)",
+          "oklch(26.43% 0.03828 159.50)",
+          "oklch(37.86% 0.03828 159.50)",
+          "oklch(49.29% 0.03828 159.50)",
+          "oklch(60.71% 0.03828 159.50)",
+          "oklch(72.14% 0.03828 159.50)",
+          "oklch(83.57% 0.03828 159.50)",
+          "oklch(95% 0.03828 159.50)"
+        ]
+      },
+      "deep": {
+        "role": "primary",
+        "displayName": "Deep Forest",
+        "tonalRamp": [
+          "oklch(15% 0.03049 162.66)",
+          "oklch(26.43% 0.03049 162.66)",
+          "oklch(37.86% 0.03049 162.66)",
+          "oklch(49.29% 0.03049 162.66)",
+          "oklch(60.71% 0.03049 162.66)",
+          "oklch(72.14% 0.03049 162.66)",
+          "oklch(83.57% 0.03049 162.66)",
+          "oklch(95% 0.03049 162.66)"
+        ]
+      },
+      "shell": {
+        "role": "primary",
+        "displayName": "Shell Green",
+        "tonalRamp": [
+          "oklch(15% 0.03421 160.11)",
+          "oklch(26.43% 0.03421 160.11)",
+          "oklch(37.86% 0.03421 160.11)",
+          "oklch(49.29% 0.03421 160.11)",
+          "oklch(60.71% 0.03421 160.11)",
+          "oklch(72.14% 0.03421 160.11)",
+          "oklch(83.57% 0.03421 160.11)",
+          "oklch(95% 0.03421 160.11)"
+        ]
+      },
+      "sage": {
+        "role": "secondary",
+        "displayName": "Sage",
+        "tonalRamp": [
+          "oklch(15% 0.04916 135.52)",
+          "oklch(26.43% 0.04916 135.52)",
+          "oklch(37.86% 0.04916 135.52)",
+          "oklch(49.29% 0.04916 135.52)",
+          "oklch(60.71% 0.04916 135.52)",
+          "oklch(72.14% 0.04916 135.52)",
+          "oklch(83.57% 0.04916 135.52)",
+          "oklch(95% 0.04916 135.52)"
+        ]
+      },
+      "lime": {
+        "role": "primary",
+        "displayName": "Soft Lime",
+        "tonalRamp": [
+          "oklch(15% 0.06591 119.79)",
+          "oklch(26.43% 0.06591 119.79)",
+          "oklch(37.86% 0.06591 119.79)",
+          "oklch(49.29% 0.06591 119.79)",
+          "oklch(60.71% 0.06591 119.79)",
+          "oklch(72.14% 0.06591 119.79)",
+          "oklch(83.57% 0.06591 119.79)",
+          "oklch(95% 0.06591 119.79)"
+        ]
+      },
+      "lime-hover": {
+        "role": "primary",
+        "displayName": "Soft Lime Hover",
+        "tonalRamp": [
+          "oklch(15% 0.03993 116.35)",
+          "oklch(26.43% 0.03993 116.35)",
+          "oklch(37.86% 0.03993 116.35)",
+          "oklch(49.29% 0.03993 116.35)",
+          "oklch(60.71% 0.03993 116.35)",
+          "oklch(72.14% 0.03993 116.35)",
+          "oklch(83.57% 0.03993 116.35)",
+          "oklch(95% 0.03993 116.35)"
+        ]
+      },
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Warm Ivory",
+        "tonalRamp": [
+          "oklch(15% 0.01363 92.98)",
+          "oklch(26.43% 0.01363 92.98)",
+          "oklch(37.86% 0.01363 92.98)",
+          "oklch(49.29% 0.01363 92.98)",
+          "oklch(60.71% 0.01363 92.98)",
+          "oklch(72.14% 0.01363 92.98)",
+          "oklch(83.57% 0.01363 92.98)",
+          "oklch(95% 0.01363 92.98)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.03287 152.93)",
+          "oklch(26.43% 0.03287 152.93)",
+          "oklch(37.86% 0.03287 152.93)",
+          "oklch(49.29% 0.03287 152.93)",
+          "oklch(60.71% 0.03287 152.93)",
+          "oklch(72.14% 0.03287 152.93)",
+          "oklch(83.57% 0.03287 152.93)",
+          "oklch(95% 0.03287 152.93)"
+        ]
+      },
+      "secondary-ink": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "tonalRamp": [
+          "oklch(15% 0.05610 136.12)",
+          "oklch(26.43% 0.05610 136.12)",
+          "oklch(37.86% 0.05610 136.12)",
+          "oklch(49.29% 0.05610 136.12)",
+          "oklch(60.71% 0.05610 136.12)",
+          "oklch(72.14% 0.05610 136.12)",
+          "oklch(83.57% 0.05610 136.12)",
+          "oklch(95% 0.05610 136.12)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Green",
+        "tonalRamp": [
+          "oklch(15% 0.03766 132.65)",
+          "oklch(26.43% 0.03766 132.65)",
+          "oklch(37.86% 0.03766 132.65)",
+          "oklch(49.29% 0.03766 132.65)",
+          "oklch(60.71% 0.03766 132.65)",
+          "oklch(72.14% 0.03766 132.65)",
+          "oklch(83.57% 0.03766 132.65)",
+          "oklch(95% 0.03766 132.65)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Divider Line",
+        "tonalRamp": [
+          "oklch(15% 0.02088 121.87)",
+          "oklch(26.43% 0.02088 121.87)",
+          "oklch(37.86% 0.02088 121.87)",
+          "oklch(49.29% 0.02088 121.87)",
+          "oklch(60.71% 0.02088 121.87)",
+          "oklch(72.14% 0.02088 121.87)",
+          "oklch(83.57% 0.02088 121.87)",
+          "oklch(95% 0.02088 121.87)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Paper Card",
+        "tonalRamp": [
+          "oklch(15% 0.01076 95.16)",
+          "oklch(26.43% 0.01076 95.16)",
+          "oklch(37.86% 0.01076 95.16)",
+          "oklch(49.29% 0.01076 95.16)",
+          "oklch(60.71% 0.01076 95.16)",
+          "oklch(72.14% 0.01076 95.16)",
+          "oklch(83.57% 0.01076 95.16)",
+          "oklch(95% 0.01076 95.16)"
+        ]
+      },
+      "task-paper": {
+        "role": "neutral",
+        "displayName": "Task Paper",
+        "tonalRamp": [
+          "oklch(15% 0.01061 100.82)",
+          "oklch(26.43% 0.01061 100.82)",
+          "oklch(37.86% 0.01061 100.82)",
+          "oklch(49.29% 0.01061 100.82)",
+          "oklch(60.71% 0.01061 100.82)",
+          "oklch(72.14% 0.01061 100.82)",
+          "oklch(83.57% 0.01061 100.82)",
+          "oklch(95% 0.01061 100.82)"
+        ]
+      },
+      "focus-paper": {
+        "role": "neutral",
+        "displayName": "Focus Paper",
+        "tonalRamp": [
+          "oklch(15% 0.01589 106.70)",
+          "oklch(26.43% 0.01589 106.70)",
+          "oklch(37.86% 0.01589 106.70)",
+          "oklch(49.29% 0.01589 106.70)",
+          "oklch(60.71% 0.01589 106.70)",
+          "oklch(72.14% 0.01589 106.70)",
+          "oklch(83.57% 0.01589 106.70)",
+          "oklch(95% 0.01589 106.70)"
+        ]
+      },
+      "tool-surface": {
+        "role": "neutral",
+        "displayName": "Tool Surface",
+        "tonalRamp": [
+          "oklch(15% 0.02037 118.95)",
+          "oklch(26.43% 0.02037 118.95)",
+          "oklch(37.86% 0.02037 118.95)",
+          "oklch(49.29% 0.02037 118.95)",
+          "oklch(60.71% 0.02037 118.95)",
+          "oklch(72.14% 0.02037 118.95)",
+          "oklch(83.57% 0.02037 118.95)",
+          "oklch(95% 0.02037 118.95)"
+        ]
+      },
+      "field-line": {
+        "role": "neutral",
+        "displayName": "Field Line",
+        "tonalRamp": [
+          "oklch(15% 0.03179 127.10)",
+          "oklch(26.43% 0.03179 127.10)",
+          "oklch(37.86% 0.03179 127.10)",
+          "oklch(49.29% 0.03179 127.10)",
+          "oklch(60.71% 0.03179 127.10)",
+          "oklch(72.14% 0.03179 127.10)",
+          "oklch(83.57% 0.03179 127.10)",
+          "oklch(95% 0.03179 127.10)"
+        ]
+      },
+      "focus-ring": {
+        "role": "neutral",
+        "displayName": "Focus Ring",
+        "tonalRamp": [
+          "oklch(15% 0.11364 115.23)",
+          "oklch(26.43% 0.11364 115.23)",
+          "oklch(37.86% 0.11364 115.23)",
+          "oklch(49.29% 0.11364 115.23)",
+          "oklch(60.71% 0.11364 115.23)",
+          "oklch(72.14% 0.11364 115.23)",
+          "oklch(83.57% 0.11364 115.23)",
+          "oklch(95% 0.11364 115.23)"
+        ]
+      },
+      "field-focus": {
+        "role": "neutral",
+        "displayName": "Field Focus",
+        "tonalRamp": [
+          "oklch(15% 0.07209 132.63)",
+          "oklch(26.43% 0.07209 132.63)",
+          "oklch(37.86% 0.07209 132.63)",
+          "oklch(49.29% 0.07209 132.63)",
+          "oklch(60.71% 0.07209 132.63)",
+          "oklch(72.14% 0.07209 132.63)",
+          "oklch(83.57% 0.07209 132.63)",
+          "oklch(95% 0.07209 132.63)"
+        ]
+      },
+      "action-ink": {
+        "role": "neutral",
+        "displayName": "Action Ink",
+        "tonalRamp": [
+          "oklch(15% 0.03245 157.91)",
+          "oklch(26.43% 0.03245 157.91)",
+          "oklch(37.86% 0.03245 157.91)",
+          "oklch(49.29% 0.03245 157.91)",
+          "oklch(60.71% 0.03245 157.91)",
+          "oklch(72.14% 0.03245 157.91)",
+          "oklch(83.57% 0.03245 157.91)",
+          "oklch(95% 0.03245 157.91)"
+        ]
+      },
+      "outline-light": {
+        "role": "neutral",
+        "displayName": "Light Outline",
+        "tonalRamp": [
+          "oklch(15% 0.03836 120.15)",
+          "oklch(26.43% 0.03836 120.15)",
+          "oklch(37.86% 0.03836 120.15)",
+          "oklch(49.29% 0.03836 120.15)",
+          "oklch(60.71% 0.03836 120.15)",
+          "oklch(72.14% 0.03836 120.15)",
+          "oklch(83.57% 0.03836 120.15)",
+          "oklch(95% 0.03836 120.15)"
+        ]
+      },
+      "outline-ink": {
+        "role": "neutral",
+        "displayName": "Outline Ink",
+        "tonalRamp": [
+          "oklch(15% 0.05030 147.37)",
+          "oklch(26.43% 0.05030 147.37)",
+          "oklch(37.86% 0.05030 147.37)",
+          "oklch(49.29% 0.05030 147.37)",
+          "oklch(60.71% 0.05030 147.37)",
+          "oklch(72.14% 0.05030 147.37)",
+          "oklch(83.57% 0.05030 147.37)",
+          "oklch(95% 0.05030 147.37)"
+        ]
+      },
+      "outline-line": {
+        "role": "neutral",
+        "displayName": "Outline Line",
+        "tonalRamp": [
+          "oklch(15% 0.05532 129.42)",
+          "oklch(26.43% 0.05532 129.42)",
+          "oklch(37.86% 0.05532 129.42)",
+          "oklch(49.29% 0.05532 129.42)",
+          "oklch(60.71% 0.05532 129.42)",
+          "oklch(72.14% 0.05532 129.42)",
+          "oklch(83.57% 0.05532 129.42)",
+          "oklch(95% 0.05532 129.42)"
+        ]
+      },
+      "outline-hover": {
+        "role": "neutral",
+        "displayName": "Outline Hover",
+        "tonalRamp": [
+          "oklch(15% 0.02451 119.52)",
+          "oklch(26.43% 0.02451 119.52)",
+          "oklch(37.86% 0.02451 119.52)",
+          "oklch(49.29% 0.02451 119.52)",
+          "oklch(60.71% 0.02451 119.52)",
+          "oklch(72.14% 0.02451 119.52)",
+          "oklch(83.57% 0.02451 119.52)",
+          "oklch(95% 0.02451 119.52)"
+        ]
+      },
+      "active-filter": {
+        "role": "secondary",
+        "displayName": "Active Filter Green",
+        "tonalRamp": [
+          "oklch(15% 0.05240 145.41)",
+          "oklch(26.43% 0.05240 145.41)",
+          "oklch(37.86% 0.05240 145.41)",
+          "oklch(49.29% 0.05240 145.41)",
+          "oklch(60.71% 0.05240 145.41)",
+          "oklch(72.14% 0.05240 145.41)",
+          "oklch(83.57% 0.05240 145.41)",
+          "oklch(95% 0.05240 145.41)"
+        ]
+      },
+      "tag-surface": {
+        "role": "neutral",
+        "displayName": "Tag Surface",
+        "tonalRamp": [
+          "oklch(15% 0.01756 117.30)",
+          "oklch(26.43% 0.01756 117.30)",
+          "oklch(37.86% 0.01756 117.30)",
+          "oklch(49.29% 0.01756 117.30)",
+          "oklch(60.71% 0.01756 117.30)",
+          "oklch(72.14% 0.01756 117.30)",
+          "oklch(83.57% 0.01756 117.30)",
+          "oklch(95% 0.01756 117.30)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Garden Editorial Display",
+        "purpose": "Large English hero headlines; self-hosted Bodoni Moda registered as Bodoni."
+      },
+      "headline": {
+        "displayName": "Editorial Headline",
+        "purpose": "Common section headings, with per-surface responsive adjustments."
+      },
+      "title": {
+        "displayName": "Resource Title",
+        "purpose": "Bold Manrope resource names in directory entries."
+      },
+      "body": {
+        "displayName": "Reading Text",
+        "purpose": "Manrope reading text; longer editorial contexts use more line height."
+      },
+      "label": {
+        "displayName": "Action Label",
+        "purpose": "Primary button labels; related tool labels share the readable size with context-specific weight."
+      },
+      "timer": {
+        "displayName": "Timer Digits",
+        "purpose": "Left-to-right tabular digits in both locales."
+      },
+      "arabic": {
+        "displayName": "Arabic Reading",
+        "purpose": "Noto Sans Arabic registered as Arabic; reading and interface copy in RTL."
+      },
+      "arabic-headline": {
+        "displayName": "Arabic Headline",
+        "purpose": "Native Arabic display with zero Latin tracking."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper-lift",
+        "value": "0 12px 32px rgba(26, 43, 27, 0.08)",
+        "purpose": "Shared gateway card shadow exposed by --shadow."
+      },
+      {
+        "name": "settings-float",
+        "value": "0 15px 45px #10211466",
+        "purpose": "Timer settings over the immersive focus scene."
+      },
+      {
+        "name": "menu-float",
+        "value": "0 20px 30px #16281d35",
+        "purpose": "Expanded compact navigation."
+      },
+      {
+        "name": "session-notice",
+        "value": "0 10px 40px #10211435",
+        "purpose": "Floating completion notice."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "purpose": "Shared organic easing for responsive pointer and card movement."
+      },
+      {
+        "name": "control-state",
+        "value": "0.22s",
+        "purpose": "Color, border and background state transitions."
+      },
+      {
+        "name": "button-fill",
+        "value": "0.25s",
+        "purpose": "Primary button background transition."
+      },
+      {
+        "name": "button-follow",
+        "value": "0.35s",
+        "purpose": "Fine-pointer magnetic link transform; disabled for reduced motion."
+      },
+      {
+        "name": "card-lift",
+        "value": "0.4s",
+        "purpose": "Gateway hover lift by 7px with the shared easing."
+      },
+      {
+        "name": "timer-progress",
+        "value": "0.4s linear",
+        "purpose": "SVG timer ring update."
+      },
+      {
+        "name": "home-reveal",
+        "value": "1s expo.out; 0.12s stagger",
+        "purpose": "Initial home copy reveal, skipped for reduced motion."
+      },
+      {
+        "name": "route-entry",
+        "value": "0.25s easeOut",
+        "purpose": "Small main-content route transition; no initial offset for reduced motion."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "0.8s",
+        "purpose": "Lenis scrolling outside Focus Room, skipped for reduced motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "CSS transitions and animations collapse, copy remains visible and photo transforms are removed."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-screen-min",
+        "value": "1600px"
+      },
+      {
+        "name": "compact-desktop-max",
+        "value": "1250px"
+      },
+      {
+        "name": "compact-navigation-max",
+        "value": "1000px"
+      },
+      {
+        "name": "mobile-max",
+        "value": "700px"
+      },
+      {
+        "name": "narrow-phone-max",
+        "value": "370px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The soft-lime primary action; the native button remains usable without pointer motion.",
+      "html": "<button class=\"ds-button\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"/><path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"/></svg>Explore resources<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></button>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:13px 24px;border:1px solid transparent;border-radius:100px;background:var(--lime,#dce9b8);color:#182b20;font-size:.875rem;font-weight:700;line-height:1.4;cursor:pointer;font-family:Manrope,Arial,sans-serif;transition:background .25s,transform .35s var(--ease,cubic-bezier(.19,1,.22,1));}.ds-button:hover{background:#edf3d5;color:#182b20}.ds-button:focus-visible{outline:3px solid #a0ab53;outline-offset:5px;}.ds-button:disabled{opacity:.42;cursor:default}@media(prefers-reduced-motion:reduce){.ds-button{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Outline Button on Forest",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "A pale outlined secondary action over a dark field. The field is specimen context.",
+      "html": "<div class=\"ds-dark\"><button class=\"ds-button ds-outline\">Enter Focus Room</button></div>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:13px 24px;border:1px solid transparent;border-radius:100px;background:var(--lime,#dce9b8);color:#182b20;font-size:.875rem;font-weight:700;line-height:1.4;cursor:pointer;font-family:Manrope,Arial,sans-serif;transition:background .25s,transform .35s var(--ease,cubic-bezier(.19,1,.22,1));}.ds-button:hover{background:#edf3d5;color:#182b20}.ds-button:focus-visible{outline:3px solid #a0ab53;outline-offset:5px;}.ds-button:disabled{opacity:.42;cursor:default}@media(prefers-reduced-motion:reduce){.ds-button{transition-duration:.01ms}}.ds-dark{background:var(--forest,#20382b);padding:20px;border-radius:14px}.ds-button.ds-outline{border-color:#d9e1c5;background:transparent;color:#f2f1e1}.ds-button.ds-outline:hover{background:#f2f1e11a;color:#fff}"
+    },
+    {
+      "name": "Outline Button on Paper",
+      "kind": "button",
+      "refersTo": "button-outline-dark",
+      "description": "Green outline and ink for a secondary action on warm paper.",
+      "html": "<button class=\"ds-button ds-outline-dark\">Choose an intention</button>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:13px 24px;border:1px solid transparent;border-radius:100px;background:var(--lime,#dce9b8);color:#182b20;font-size:.875rem;font-weight:700;line-height:1.4;cursor:pointer;font-family:Manrope,Arial,sans-serif;transition:background .25s,transform .35s var(--ease,cubic-bezier(.19,1,.22,1));}.ds-button:hover{background:#edf3d5;color:#182b20}.ds-button:focus-visible{outline:3px solid #a0ab53;outline-offset:5px;}.ds-button:disabled{opacity:.42;cursor:default}@media(prefers-reduced-motion:reduce){.ds-button{transition-duration:.01ms}}.ds-button.ds-outline-dark{border-color:#8b9d79;color:#2f4932;background:transparent}.ds-button.ds-outline-dark:hover{background:#e5ead8;color:var(--forest,#20382b)}"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "Circular secondary control with an inline SVG and an accessible name.",
+      "html": "<button class=\"ds-icon\" aria-label=\"Reset timer\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/></svg></button>",
+      "css": ".ds-icon{width:40px;height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;transition:background-color .22s}.ds-icon:hover{background:#94a78022}.ds-icon:focus-visible{outline:3px solid #a0ab53;outline-offset:5px;}.ds-icon:disabled{opacity:.42;cursor:default}@media(prefers-reduced-motion:reduce){.ds-icon{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Directory search: fine green border, transparent input, visible keyboard outline.",
+      "html": "<label class=\"ds-search\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/></svg><input class=\"ds-search-input\" type=\"search\" aria-label=\"Search resources\" placeholder=\"Search resources\"/></label>",
+      "css": ".ds-search{display:flex;align-items:center;gap:15px;border:1px solid #c8d2bc;border-radius:9px;padding:0 18px;min-height:54px;color:#66785c;font-family:Manrope,Arial,sans-serif;}.ds-search-input{min-width:0;width:100%;border:0;background:transparent;color:#26382b;font-size:.875rem;padding:0;font-family:Manrope,Arial,sans-serif;caret-color:#557543;transition:background-color .22s}.ds-search-input::placeholder{color:#697361;opacity:1}.ds-search-input:focus{outline:2px solid #6f895c;outline-offset:3px}.ds-search-input:focus-visible{outline:2px solid #6f895c;outline-offset:3px;border-radius:4px}@media(max-width:700px){.ds-search{padding-inline:13px;min-height:48px;gap:10px}.ds-search-input{font-size:.8125rem}}@media(prefers-reduced-motion:reduce){.ds-search-input{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Main Navigation",
+      "kind": "nav",
+      "description": "Compact route pills on the forest header; a filled green pill identifies the current page.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation specimen\"><a class=\"ds-nav-link ds-active\" aria-current=\"page\" href=\"#home\">Home</a><a class=\"ds-nav-link\" href=\"#study\">Study Together</a><a class=\"ds-nav-link\" href=\"#focus\">Focus Room</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap;background:#172c21;color:var(--ivory,#f5f2e8);padding:20px;font-family:Manrope,Arial,sans-serif;}.ds-nav-link{color:inherit;text-decoration:none;font-size:.8125rem;line-height:1.3;padding:10px 13px;border-radius:30px;white-space:nowrap;transition:background-color .22s}.ds-nav-link:hover{background:#c8dca815}.ds-nav-link.ds-active{background:#516b43;color:#fbfbea}.ds-nav-link:focus-visible{outline:3px solid #a0ab53;outline-offset:5px;}@media(prefers-reduced-motion:reduce){.ds-nav-link{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Category Filter",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "A pressed category uses a filled green pill; these are actions, unlike resource metadata.",
+      "html": "<div class=\"ds-filters\"><button class=\"ds-filter ds-active\" aria-pressed=\"true\">All</button><button class=\"ds-filter\" aria-pressed=\"false\">Languages</button><button class=\"ds-filter\" aria-pressed=\"false\">Creative skills</button></div>",
+      "css": ".ds-filters{display:flex;flex-wrap:wrap;gap:7px}.ds-filter{padding:7px 15px;border:0;border-radius:30px;font-size:.875rem;min-height:36px;color:#56694b;background:transparent;cursor:pointer;font-family:Manrope,Arial,sans-serif;line-height:1.65;transition:background-color .22s,color .22s}.ds-filter:hover{background:#e7ecdc}.ds-filter.ds-active{background:#334d34;color:#f4f4e5}.ds-filter:focus-visible{outline:3px solid #a0ab53;outline-offset:5px;}@media(prefers-reduced-motion:reduce){.ds-filter{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Resource Metadata Tag",
+      "kind": "chip",
+      "refersTo": "resource-tag",
+      "description": "Flat, noninteractive metadata; the final cascade uses the readable .875rem size.",
+      "html": "<span class=\"ds-tag\">Study community</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;background:#e9ecdf;font-size:.875rem;border-radius:4px;color:#596d4f;line-height:1.65;font-family:Manrope,Arial,sans-serif;}"
+    },
+    {
+      "name": "Intention Paper Panel",
+      "kind": "card",
+      "refersTo": "task-panel",
+      "description": "The warm inset working surface with editorial title, understated form row and honest empty state.",
+      "html": "<section class=\"ds-task-panel\" aria-labelledby=\"ds-task-title\"><h2 class=\"ds-task-heading\" id=\"ds-task-title\">Your intentions</h2><p class=\"ds-task-subtitle\">Make a little space for what matters.</p><form class=\"ds-task-form\"><label class=\"ds-task-row\"><input class=\"ds-task-input\" aria-label=\"Task title\" placeholder=\"What would you like to work on?\"/><button class=\"ds-task-add\" type=\"button\" aria-label=\"Add task\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></button></label></form><p class=\"ds-task-empty\">Start with one small intention. That’s enough.</p></section>",
+      "css": ".ds-task-panel{background:#f8f7ef;color:#2c412c;border-radius:12px;padding:27px 25px;min-width:0;font-family:Manrope,Arial,sans-serif;line-height:1.65}.ds-task-heading{font-family:var(--display,Bodoni,Georgia,serif);font-size:2rem;font-weight:500;line-height:1.08;letter-spacing:-.035em;margin:0}.ds-task-subtitle{font-size:.75rem;color:#526848;margin:8px 0 0}.ds-task-form{margin-top:22px}.ds-task-row{display:flex;align-items:center;border-bottom:1px solid #bdcbaa;padding-bottom:5px}.ds-task-input{background:transparent;border:0;width:100%;min-width:0;font-size:.875rem;color:#344e2c;padding:8px 0;font-family:Manrope,Arial,sans-serif;}.ds-task-input::placeholder{color:#697361;opacity:1}.ds-task-input:focus-visible{outline:2px solid #6f895c;outline-offset:3px}.ds-task-add{display:inline-flex;align-items:center;justify-content:center;width:33px;min-width:33px;height:33px;border:0;border-radius:50%;background:#e6ecd9;color:inherit;cursor:pointer;transition:background-color .22s}.ds-task-add:hover{background:#94a78022}.ds-task-add:focus-visible{outline:3px solid #a0ab53;outline-offset:5px;}.ds-task-empty{padding:40px 10px;text-align:center;font-size:.75rem;color:#526848;margin:0}@media(prefers-reduced-motion:reduce){.ds-task-add{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Focus Timer",
+      "kind": "custom",
+      "description": "The signature SVG ring and tabular timer over a dark field. This static specimen has no runtime timer; the app uses shared state.",
+      "html": "<section class=\"ds-timer\" aria-label=\"Focus timer specimen\"><div class=\"ds-timer-tabs\"><button class=\"ds-timer-tab ds-active\" aria-pressed=\"true\">Focus</button><button class=\"ds-timer-tab\" aria-pressed=\"false\">Short break</button><button class=\"ds-timer-tab\" aria-pressed=\"false\">Long break</button></div><div class=\"ds-timer-face\"><svg class=\"ds-ring\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 280\" aria-hidden=\"true\"><circle class=\"ds-track\" cx=\"140\" cy=\"140\" r=\"130\"/><circle class=\"ds-progress\" cx=\"140\" cy=\"140\" r=\"130\" pathLength=\"100\" stroke-dasharray=\"100\" stroke-dashoffset=\"0\"/></svg><div class=\"ds-timer-digits\"><span class=\"ds-time\" role=\"timer\">25:00</span><span class=\"ds-timer-cue\">One thing at a time.</span></div></div><div class=\"ds-timer-controls\"><button class=\"ds-icon\" aria-label=\"Reset timer\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/></svg></button><button class=\"ds-button\">Start focusing</button><button class=\"ds-icon\" aria-label=\"Timer settings\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/></svg></button></div></section>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:13px 24px;border:1px solid transparent;border-radius:100px;background:var(--lime,#dce9b8);color:#182b20;font-size:.875rem;font-weight:700;line-height:1.4;cursor:pointer;font-family:Manrope,Arial,sans-serif;transition:background .25s,transform .35s var(--ease,cubic-bezier(.19,1,.22,1));}.ds-button:hover{background:#edf3d5;color:#182b20}.ds-button:focus-visible{outline:3px solid #a0ab53;outline-offset:5px;}.ds-button:disabled{opacity:.42;cursor:default}@media(prefers-reduced-motion:reduce){.ds-button{transition-duration:.01ms}}.ds-icon{width:40px;height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;transition:background-color .22s}.ds-icon:hover{background:#94a78022}.ds-icon:focus-visible{outline:3px solid #a0ab53;outline-offset:5px;}.ds-icon:disabled{opacity:.42;cursor:default}@media(prefers-reduced-motion:reduce){.ds-icon{transition-duration:.01ms}}.ds-timer{background:var(--forest,#20382b);color:#f0f1e2;border-radius:14px;padding:25px;font-family:Manrope,Arial,sans-serif;}.ds-timer-tabs{display:flex;align-items:center;gap:3px;justify-content:center;flex-wrap:wrap}.ds-timer-tab{font-size:.875rem;border:0;border-radius:30px;padding:7px 14px;color:#cbd8bf;min-height:36px;background:transparent;cursor:pointer;font-family:Manrope,Arial,sans-serif;transition:background-color .22s}.ds-timer-tab.ds-active{background:#d7e4b529;color:#ecf1d8}.ds-timer-tab:hover{background:#d7e4b51c}.ds-timer-tab:focus-visible{outline:3px solid #a0ab53;outline-offset:5px;}.ds-timer-face{position:relative;width:280px;max-width:100%;aspect-ratio:1;margin:18px auto 20px;display:flex;align-items:center;justify-content:center}.ds-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.ds-track{stroke:#a2b7833b;stroke-width:4;fill:none}.ds-progress{stroke:#d6e5b0;stroke-width:4;fill:none;stroke-linecap:round;transition:stroke-dashoffset .4s linear}.ds-timer-digits{text-align:center;display:flex;flex-direction:column}.ds-time{font-size:4rem;line-height:1.2;font-weight:400;letter-spacing:-.045em;font-variant-numeric:tabular-nums;direction:ltr}.ds-timer-cue{font-size:.875rem;color:#c2d0b6;margin-top:9px}.ds-timer-controls{display:flex;align-items:center;justify-content:center;gap:15px}.ds-timer-controls>.ds-button{font-size:.8125rem;min-width:180px;min-height:44px;padding-block:12px}@media(max-width:700px){.ds-timer{padding:25px 15px}.ds-timer-face{width:255px}.ds-time{font-size:3.6rem}.ds-timer-controls{gap:12px}.ds-timer-controls>.ds-button{font-size:.75rem;min-width:170px}.ds-timer-controls>.ds-icon{width:34px;min-width:34px;height:34px}}@media(prefers-reduced-motion:reduce){.ds-progress,.ds-timer-tab{transition-duration:.01ms}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Forest and Ivory",
+    "overview": "RECONNECT feels like a quiet garden beside a place of study. Deep green fields, warm paper, lightly curved controls and generous photographic space support a humane transition from browsing toward a useful intention. Editorial English headlines provide expression; compact, readable tools provide practical direction.\n\nThe implemented world pairs living, sunlit and woodland photography with calm interfaces for learning, planning and focused work. The organic leaf mark recurs as a small brand signature. Activity belongs to the person using this device: empty charts and zero counts are valid states, and local progress should remain visually honest. This document records the current build; the homepage composition belongs to `.impeccable/surfaces/home.md`.",
+    "keyCharacteristics": [
+      "Forest fields and warm ivory with sage and soft lime accents.",
+      "Bodoni Moda editorial expression, Manrope controls and Noto Sans Arabic.",
+      "Generous reading space paired with useful, compact tools.",
+      "Photographic nature and student life with live interface text.",
+      "Equivalent care for responsive, RTL, keyboard and reduced-motion use."
+    ],
+    "rules": [
+      {
+        "name": "The Readable Quiet Rule",
+        "body": "Secondary information stays legible; preserve the final stylesheet's contrast and text-size overrides when extending an earlier component rule.",
+        "section": "colors"
+      },
+      {
+        "name": "The Native Script Rule",
+        "body": "Use the Arabic face and logical layout for Arabic; preserve the Latin wordmark and left-to-right timer digits.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper and Field Rule",
+        "body": "Use tonal surfaces and fine lines for ordinary grouping; reserve soft lift for cards and content that actually floats.",
+        "section": "elevation & depth"
+      }
+    ],
+    "dos": [
+      "**Do** use forest, warm paper, sage and soft lime according to their implemented roles.",
+      "**Do** pair editorial English display type with readable Manrope tools and native Arabic typography.",
+      "**Do** apply the final contrast and text-size overrides when reusing a component.",
+      "**Do** keep meaningful copy and controls as live interface elements over separate image assets.",
+      "**Do** preserve logical RTL layout, visible focus, keyboard containment and reduced-motion alternatives.",
+      "**Do** show real browser-local activity and comfortable empty states."
+    ],
+    "donts": [
+      "**Don't** replace the established nature and warm-paper identity with unrelated accent palettes or decorative type.",
+      "**Don't** render routine reading text or task labels at the earlier, superseded small sizes.",
+      "**Don't** turn every directory entry or tool grouping into a raised photographic card.",
+      "**Don't** use animation or automatic audio as a requirement for using a tool.",
+      "**Don't** invent community counts, completed activity or perfect-streak pressure to fill empty space.",
+      "**Don't** encode translated headings with Latin tracking or force timer digits into RTL order."
+    ]
+  }
+}

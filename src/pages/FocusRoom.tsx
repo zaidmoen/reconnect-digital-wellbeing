@@ -52,6 +52,7 @@ export default function FocusRoom() {
     workspace = useRef<HTMLDivElement>(null),
     lastVolume = useRef(0.35),
     requestedFullscreen = useRef(false),
+    zenExit = useRef<HTMLButtonElement>(null),
     zenButton = useRef<HTMLButtonElement>(null);
   const environment = environments.find((e) => e.id === env)!;
   useEffect(() => {
@@ -67,7 +68,11 @@ export default function FocusRoom() {
   }, [playing, env, volume]);
   useEffect(() => {
     document.body.classList.toggle("is-zen", zen);
-    return () => document.body.classList.remove("is-zen");
+    if (zen) zenExit.current?.focus();
+    return () => {
+      document.body.classList.remove("is-zen");
+      if (zen) zenButton.current?.focus();
+    };
   }, [zen]);
   const leaveZen = () => {
     setZen(false);
@@ -84,14 +89,39 @@ export default function FocusRoom() {
         zenButton.current?.focus();
       }
     };
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && zen) leaveZen();
+    const handleKeys = (e: KeyboardEvent) => {
+      if (!zen) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        leaveZen();
+        return;
+      }
+      if (e.key !== "Tab" || !workspace.current) return;
+      const controls = [
+        ...workspace.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ].filter(
+        (element) =>
+          element.getClientRects().length > 0 &&
+          getComputedStyle(element).visibility !== "hidden",
+      );
+      const first = controls[0],
+        last = controls.at(-1);
+      const outside = !workspace.current.contains(document.activeElement);
+      if (e.shiftKey && (document.activeElement === first || outside)) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || outside)) {
+        e.preventDefault();
+        first?.focus();
+      }
     };
     document.addEventListener("fullscreenchange", handleFullscreen);
-    document.addEventListener("keydown", handleEscape);
+    document.addEventListener("keydown", handleKeys);
     return () => {
       document.removeEventListener("fullscreenchange", handleFullscreen);
-      document.removeEventListener("keydown", handleEscape);
+      document.removeEventListener("keydown", handleKeys);
     };
   }, [zen]);
   return (
@@ -117,6 +147,7 @@ export default function FocusRoom() {
                 .requestFullscreen()
                 .then(() => {
                   requestedFullscreen.current = true;
+                  zenExit.current?.focus();
                 })
                 .catch(() => {});
           }}
@@ -138,6 +169,7 @@ export default function FocusRoom() {
         >
           {zen && (
             <button
+              ref={zenExit}
               className="zen-exit icon-button"
               onClick={leaveZen}
               aria-label={b("Exit Zen mode", "الخروج من وضع الصفاء")}

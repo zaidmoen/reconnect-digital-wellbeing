@@ -368,6 +368,35 @@ test("Arabic routes fit a phone and retain accessible controls", async ({
   }
 });
 
+test("Zen fallback moves, contains and restores keyboard focus", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(HTMLElement.prototype, "requestFullscreen", {
+      value: undefined,
+      configurable: true,
+    }),
+  );
+  await page.goto("/focus-room");
+  const trigger = page.getByRole("button", { name: "Zen mode", exact: true });
+  await trigger.click();
+  const exit = page.getByRole("button", { name: "Exit Zen mode", exact: true });
+  await expect(exit).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(
+    page.getByRole("button", { name: "Session completion sound", exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(exit).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("button", { name: "Reset", exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
 test("capture desktop and mobile evidence", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

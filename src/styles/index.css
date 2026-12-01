@@ -4320,6 +4320,7 @@ html[dir="rtl"] .time-ribbon > span {
   transform-origin: right;
 }
 .is-zen .site-header,
+.is-zen .skip-link,
 .is-zen .site-footer,
 .is-zen .focus-heading,
 .is-zen .environment-selector,
