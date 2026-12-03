@@ -53,6 +53,7 @@ export function ExternalLink({
   children: ReactNode;
   className?: string;
 }) {
+  const { b } = useI18n();
   return (
     <a
       href={href}
@@ -61,8 +62,10 @@ export function ExternalLink({
       className={className}
     >
       {children}
-      <ArrowUpRight size={17} />
-      <span className="sr-only"> (opens in new tab)</span>
+      <ArrowUpRight size={17} aria-hidden="true" />
+      <span className="sr-only">
+        {b(" (opens in new tab)", " (يفتح في علامة تبويب جديدة)")}
+      </span>
     </a>
   );
 }

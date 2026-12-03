@@ -215,6 +215,34 @@ test("calculator caps reclaimed time and updates arithmetic", async ({
     .fill("0");
   await expect(page.locator(".reclaim-result strong")).toHaveText("0 hours");
 });
+test("Digital Balance links official phone guides in English and Arabic", async ({
+  page,
+}) => {
+  await page.goto("/digital-balance");
+  const guide = page.getByRole("region", { name: "Find your screen time" });
+  await expect(guide.getByRole("link", { name: /Apple/ })).toHaveAttribute(
+    "href",
+    "https://support.apple.com/guide/iphone/set-up-screen-time-for-yourself-iphbfa595995/ios",
+  );
+  await expect(guide.getByRole("link", { name: /Google/ })).toHaveAttribute(
+    "href",
+    "https://support.google.com/android/answer/9346420",
+  );
+  await page.getByRole("button", { name: "التبديل إلى العربية" }).click();
+  await page.setViewportSize({ width: 320, height: 780 });
+  const localized = page.getByRole("region", {
+    name: "اعرف مدة استخدام هاتفك",
+  });
+  await expect(
+    localized.getByRole("link", {
+      name: /دليل الرفاهية الرقمية.*علامة تبويب جديدة/,
+    }),
+  ).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  expect(
+    await localized.evaluate((node) => node.scrollWidth <= node.clientWidth),
+  ).toBe(true);
+});
 test("corrupt local data recovers, Arabic persists and mobile navigation works", async ({
   page,
 }) => {

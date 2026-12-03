@@ -30,7 +30,7 @@ Desktop and mobile screenshots from the Chromium project are saved under `.impec
 - Study Together, Language Hub and Learning Hub: 16 curated resources, search, categories, access filters, recommended starting points and browser-local bookmarks.
 - Focus Room: timestamp-based Pomodoro, short and long breaks, custom durations, pause/resume/reset, six local ambient environments, optional sound, fullscreen Zen mode and real focus statistics.
 - Tasks: creation, editing, completion, priorities, duration estimates, native drag-and-drop, keyboard/touch reorder buttons, filters and active-session assignment.
-- Digital Balance: daily, weekly, 30-day and annual time estimates, full-day equivalents, percentage of a day and capped 30/60/90 minute reduction scenarios.
+- Digital Balance: daily, weekly, 30-day and annual time estimates, full-day equivalents, percentage of a day, capped 30/60/90 minute reduction scenarios and official guides for checking usage on iPhone and Android.
 - Seven-day challenge: independent completion, undo, restart and a gentle completion message, with no streak pressure.
 - Offline Life: seven categories of practical suggestions, keyboard-accessible tabs and an optional random activity.
 - About: purpose, privacy commitments and an editable, deliberately empty real-team configuration.

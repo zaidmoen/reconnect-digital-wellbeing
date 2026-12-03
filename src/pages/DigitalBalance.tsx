@@ -1,6 +1,7 @@
 import { BellOff, Moon, MapPin, HeartHandshake } from "lucide-react";
 import { PageIntro } from "../components/ui";
 import BalanceCalculator from "../features/digital-balance/BalanceCalculator";
+import DeviceUsageGuide from "../features/digital-balance/DeviceUsageGuide";
 import { useI18n } from "../locales/i18n";
 export default function DigitalBalance() {
   const { b } = useI18n();
@@ -48,6 +49,7 @@ export default function DigitalBalance() {
       />
       <section className="section container">
         <BalanceCalculator />
+        <DeviceUsageGuide />
         <div className="balance-tips">
           <h2>
             {b(
