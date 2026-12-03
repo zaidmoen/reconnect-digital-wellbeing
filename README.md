@@ -17,10 +17,12 @@ Open the URL printed by Vite. No environment variables, API keys, database, or a
 npm test          # Timer arithmetic, completion, tasks, challenge and calculator
 npm run build    # Strict TypeScript check + optimized static production build
 npm run preview  # Serve the production build locally
-npm run test:e2e # Chrome browser workflows, axe accessibility and responsive checks
+npm run test:e2e # Browser workflows, axe accessibility and responsive checks
 ```
 
-Browser tests use the locally installed Google Chrome. To install that browser through Playwright if needed, run `npx playwright install chrome`. Screenshots are saved under `.impeccable/review/`; test artifacts are git-ignored.
+Install the default Playwright browser once with `npx playwright install chromium`. To use an existing Google Chrome installation instead, set `PLAYWRIGHT_CHANNEL=chrome`. A system Chromium can also be selected with `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/path/to/chromium`. For cross-browser coverage, install Firefox with `npx playwright install firefox` and set `PLAYWRIGHT_FIREFOX=1` before running the suite.
+
+Desktop and mobile screenshots from the Chromium project are saved under `.impeccable/review/`; generated test artifacts are git-ignored.
 
 ## Included experiences
 
