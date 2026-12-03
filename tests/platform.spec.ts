@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -242,6 +243,57 @@ test("Digital Balance links official phone guides in English and Arabic", async 
   expect(
     await localized.evaluate((node) => node.scrollWidth <= node.clientWidth),
   ).toBe(true);
+});
+test("About downloads local progress on demand without exporting preferences", async ({
+  page,
+}) => {
+  await page.goto("/focus-room");
+  await page
+    .getByRole("textbox", { name: "What would you like to work on?" })
+    .fill("Read one chapter");
+  await page
+    .getByRole("button", { name: "Add an intention", exact: true })
+    .click();
+  await page.goto("/about");
+  const exportSection = page.getByRole("region", {
+    name: "Keep a copy of your progress",
+  });
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    exportSection.getByRole("button", { name: "Download my progress" }).click(),
+  ]);
+  expect(download.url()).toMatch(/^blob:/);
+  expect(download.suggestedFilename()).toMatch(
+    /^reconnect-progress-\d{4}-\d{2}-\d{2}\.json$/,
+  );
+  const data = JSON.parse(await readFile(await download.path(), "utf8"));
+  expect(data).toMatchObject({
+    format: "reconnect-progress",
+    version: 1,
+    tasks: [{ title: "Read one chapter" }],
+    sessions: [],
+    savedResources: [],
+    completedChallengeDays: [],
+  });
+  expect(data).not.toHaveProperty("timer");
+  expect(data).not.toHaveProperty("language");
+  expect(data).not.toHaveProperty("phoneHours");
+  await page.getByRole("button", { name: "التبديل إلى العربية" }).click();
+  await page.setViewportSize({ width: 320, height: 780 });
+  const localized = page.getByRole("region", { name: "احتفظ بنسخة من تقدّمك" });
+  await expect(
+    localized.getByRole("button", { name: "نزّل تقدّمي" }),
+  ).toBeVisible();
+  expect(
+    await localized.evaluate((node) => node.scrollWidth <= node.clientWidth),
+  ).toBe(true);
+  await page.evaluate(() => {
+    URL.createObjectURL = () => {
+      throw new Error("Download unavailable");
+    };
+  });
+  await localized.getByRole("button", { name: "نزّل تقدّمي" }).click();
+  await expect(localized.getByRole("status")).toContainText("تعذّر إنشاء الملف");
 });
 test("corrupt local data recovers, Arabic persists and mobile navigation works", async ({
   page,

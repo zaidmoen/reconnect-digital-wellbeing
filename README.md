@@ -33,7 +33,7 @@ Desktop and mobile screenshots from the Chromium project are saved under `.impec
 - Digital Balance: daily, weekly, 30-day and annual time estimates, full-day equivalents, percentage of a day, capped 30/60/90 minute reduction scenarios and official guides for checking usage on iPhone and Android.
 - Seven-day challenge: independent completion, undo, restart and a gentle completion message, with no streak pressure.
 - Offline Life: seven categories of practical suggestions, keyboard-accessible tabs and an optional random activity.
-- About: purpose, privacy commitments and an editable, deliberately empty real-team configuration.
+- About: purpose, privacy commitments, locally generated progress download and an editable, deliberately empty real-team configuration.
 
 ## Architecture
 
@@ -66,6 +66,8 @@ All state uses one versioned localStorage key, `reconnect-local-v1`. Malformed J
 The timer saves an absolute end timestamp and calculates remaining seconds from the clock. Hidden tabs and refreshes do not accumulate interval drift. On return after an expired session, exactly one completed focus session is recorded at the original completion date. The next break is prepared but never started automatically. Every fourth completed focus session prepares a long break. Breaks are not counted as focused time. Resetting, changing mode or applying settings cancels an in-progress session. If the deadline has already passed, its completion is recorded first, including when the assigned task changes. System clock changes can affect a wall-clock timer.
 
 Completion sounds must first be enabled through a user interaction; browser policies may suppress sound after closing or suspending the page. Ambient audio starts only after pressing play, stops on leaving the Focus Room, and never autoplays on refresh. The audio is synthesized atmosphere, not field recordings. Zen mode uses the browser Fullscreen API when available and an immersive page overlay otherwise.
+
+About can export a versioned JSON snapshot of tasks, completed focus sessions, saved resource IDs and completed challenge days. It omits preferences and the live timer, does not upload anything, and is not an import or sync feature. Handle downloads privately if your task titles contain personal information.
 
 Task completion totals reflect current tasks; deleting a completed task removes it from the task total. Focus-session history remains recorded separately. Weekly charts show only locally completed sessions with no fabricated history.
 

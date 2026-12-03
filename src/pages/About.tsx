@@ -2,6 +2,7 @@ import { Leaf, ShieldCheck, Heart, Compass } from "lucide-react";
 import { ButtonLink, Picture } from "../components/ui";
 import { useI18n } from "../locales/i18n";
 import { team } from "../data/team";
+import LocalProgressExport from "../features/privacy/LocalProgressExport";
 export default function About() {
   const { b, t } = useI18n();
   return (
@@ -97,6 +98,7 @@ export default function About() {
           </div>
         </div>
       </section>
+      <LocalProgressExport />
       <section className="section container team-section">
         <h2>{b("People, at the heart of it.", "الإنسان في قلب المبادرة.")}</h2>
         {team.length ? (
