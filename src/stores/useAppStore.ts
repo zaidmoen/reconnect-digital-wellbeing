@@ -145,13 +145,18 @@ export const useAppStore = create<AppState>()(
           },
         }));
       },
-      resetTimer: () =>
+      resetTimer: () => {
+        get().reconcile();
         set((s) => ({
           timer: freshTimer(s.timer.mode, s.durations[s.timer.mode]),
-        })),
-      setMode: (mode) =>
-        set((s) => ({ timer: freshTimer(mode, s.durations[mode]) })),
-      setDurations: (durations) =>
+        }));
+      },
+      setMode: (mode) => {
+        get().reconcile();
+        set((s) => ({ timer: freshTimer(mode, s.durations[mode]) }));
+      },
+      setDurations: (durations) => {
+        get().reconcile();
         set((s) => {
           const d = {
             focus: clamp(Math.round(durations.focus) || 25, 1, 180),
@@ -162,7 +167,8 @@ export const useAppStore = create<AppState>()(
             durations: d,
             timer: freshTimer(s.timer.mode, d[s.timer.mode]),
           };
-        }),
+        });
+      },
       reconcile: () => {
         const current = get();
         if (
@@ -235,11 +241,14 @@ export const useAppStore = create<AppState>()(
             ),
           }));
       },
-      deleteTask: (id) =>
+      deleteTask: (id) => {
+        // Preserve attribution if the session ended before this action.
+        get().reconcile();
         set((s) => ({
           tasks: s.tasks.filter((t) => t.id !== id),
           activeTaskId: s.activeTaskId === id ? null : s.activeTaskId,
-        })),
+        }));
+      },
       toggleTask: (id) =>
         set((s) => ({
           tasks: s.tasks.map((t) =>
@@ -257,7 +266,10 @@ export const useAppStore = create<AppState>()(
           tasks.splice(n, 0, tasks.splice(f, 1)[0]);
           return { tasks };
         }),
-      assignTask: (activeTaskId) => set({ activeTaskId }),
+      assignTask: (activeTaskId) => {
+        get().reconcile();
+        set({ activeTaskId });
+      },
     }),
     {
       name: "reconnect-local-v1",

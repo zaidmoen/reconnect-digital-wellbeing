@@ -65,6 +65,42 @@ describe("timestamp-based focus sessions", () => {
     expect(s.timer.mode).toBe("short");
     expect(s.timer.running).toBe(false);
   });
+  it.each(["reset", "switch mode", "apply settings"] as const)(
+    "records elapsed focus before a delayed %s action",
+    (action) => {
+      const store = useAppStore.getState();
+      store.startTimer();
+      const { id, endAt } = useAppStore.getState().timer;
+      vi.setSystemTime(endAt! + 250);
+      if (action === "reset") store.resetTimer();
+      if (action === "switch mode") store.setMode("long");
+      if (action === "apply settings")
+        store.setDurations({ focus: 30, short: 7, long: 15 });
+      store.reconcile();
+      const { sessions, timer } = useAppStore.getState();
+      expect(sessions).toMatchObject([{ id, endedAt: endAt, minutes: 25 }]);
+      expect(timer.running).toBe(false);
+      expect(timer.mode).toBe(action === "switch mode" ? "long" : "short");
+    },
+  );
+  it.each(["assign", "delete"] as const)(
+    "preserves completed session attribution before a delayed task %s",
+    (action) => {
+      const store = useAppStore.getState();
+      store.addTask("First task", "medium", 25);
+      store.addTask("Next task", "medium", 25);
+      const [first, next] = useAppStore.getState().tasks;
+      store.assignTask(first.id);
+      store.startTimer();
+      vi.setSystemTime(useAppStore.getState().timer.endAt!);
+      if (action === "assign") store.assignTask(next.id);
+      else store.deleteTask(first.id);
+      store.reconcile();
+      const state = useAppStore.getState();
+      expect(state.sessions).toMatchObject([{ taskId: first.id }]);
+      expect(state.activeTaskId).toBe(action === "assign" ? next.id : null);
+    },
+  );
   it("uses a long break after every fourth completed focus session", () => {
     for (let i = 0; i < 4; i++) {
       useAppStore.getState().setMode("focus");

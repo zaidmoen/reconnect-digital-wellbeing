@@ -142,6 +142,37 @@ test("inactive-tab completion is recorded once, advances to a break and restores
   );
   expect(sessions).toHaveLength(1);
 });
+test("switching modes after a delayed clock tick keeps the completed focus session", async ({
+  page,
+}) => {
+  const start = new Date("2026-12-03T10:00:00Z");
+  await page.clock.install({ time: start });
+  await page.goto("/focus-room");
+  await expect(
+    page.getByRole("button", { name: "Start focusing" }),
+  ).toBeVisible();
+  await page.clock.pauseAt(new Date(start.getTime() + 30_000));
+  await page
+    .getByRole("button", { name: "Start focusing" })
+    .dispatchEvent("click");
+  const endAt: number = await page.evaluate(
+    () =>
+      JSON.parse(localStorage.getItem("reconnect-local-v1")!).state.timer.endAt,
+  );
+  // Jump wall time without running the interval that usually settles the timer.
+  await page.clock.setSystemTime(endAt);
+  await page
+    .getByRole("button", { name: "Long break", exact: true })
+    .dispatchEvent("click");
+  const saved = await page.evaluate(() => {
+    const { sessions, timer } = JSON.parse(
+      localStorage.getItem("reconnect-local-v1")!,
+    ).state;
+    return { sessions, timer };
+  });
+  expect(saved.sessions).toMatchObject([{ endedAt: endAt, minutes: 25 }]);
+  expect(saved.timer).toMatchObject({ mode: "long", running: false });
+});
 test("challenge completes, celebrates, persists and restarts", async ({
   page,
 }) => {
