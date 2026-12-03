@@ -69,6 +69,8 @@ Task completion totals reflect current tasks; deleting a completed task removes 
 
 ## Content and customization
 
+See [research and tooling](docs/research-and-tooling.md) for official device guides, test references, and proposed next improvements.
+
 - Resources: `src/data/resources.ts`. Official URLs and broad access labels were reviewed on 2026-12-01. Services can change pricing or availability; verify periodically. Study Together now belongs to StudyStream, which is explicitly explained in the directory.
 - Team: add actual names and responsibilities in `src/data/team.ts`; no contributor information is invented.
 - Languages: shared interface strings live in `src/locales/i18n.ts`; bilingual page and resource copy lives with each feature/dataset. The language preference persists and switches document `lang`/`dir`.

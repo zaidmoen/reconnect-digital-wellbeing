@@ -1,0 +1,28 @@
+# Reconnect: research and tooling
+
+Source review: 2026-12-03. This is a development guide, not a list of shipped features or health recommendations. Keep Reconnect static, bilingual, and private by default: no accounts, analytics, or automatic access to a student's phone usage.
+
+## Resources for students
+
+| Primary resource                                                                                                                                                                                                                      | How it could help Reconnect                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Apple: Screen Time for yourself](https://support.apple.com/guide/iphone/set-up-screen-time-for-yourself-iphbfa595995/ios) and [iOS 26 schedules and App Limits](https://support.apple.com/en-gu/guide/iphone/iphb0c7313c9/26/ios/26) | Offer a short link from Digital Balance so students can find their actual app usage before entering a manual estimate. Name the platform and note that setting labels differ by version.           |
+| [Apple: Set up a Focus on iPhone](https://support.apple.com/en-lamr/guide/iphone/iphd6288a67f/ios)                                                                                                                                    | Explain how to limit interruptions for a study session while still allowing important people or apps. This is an optional device setting, not the Reconnect timer.                                 |
+| [Google: Digital Wellbeing on Android](https://support.google.com/android/answer/9346420)                                                                                                                                             | Link to Android's usage dashboard, App timers, and Focus mode. Availability can vary by device; do not imply the website can change any setting.                                                   |
+| [Harvard: CS50x OpenCourseWare](https://cs50.harvard.edu/x/)                                                                                                                                                                          | Candidate for a concrete beginner programming starting point. Explain the difference between open course material and optional credential routes; do not classify the entire edX platform as free. |
+
+The Learning Hub already lists Edraak, Khan Academy, freeCodeCamp, and edX. Prefer a curated first action over another broad directory entry. External guides should be normal outbound links, not embeds; no account, device permission, or usage reading is needed in Reconnect.
+
+## Engineering tools
+
+- **In the repo:** [Vitest fake dates](https://vitest.dev/guide/mocking/dates) for timestamp/state behavior without real waits; [Playwright and axe](https://playwright.dev/docs/accessibility-testing) for browser flows and automated accessibility regression checks. Prefer expanding these suites over installing duplicate tools.
+- **Acceptance reference:** [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/) for keyboard access, visible/unobscured focus, target size, and motion control. Supplement axe with manual keyboard and reduced-motion checks in both layouts. Passing an automated scan does not establish full WCAG conformance.
+- **Optional diagnostic:** [Chrome Lighthouse](https://developer.chrome.com/docs/lighthouse/overview) can compare the built homepage and Focus Room under mobile throttling. Use it to locate a specific regression rather than optimize to a single score or add a runtime dependency.
+- **Browser behavior:** [MDN: storage event](https://developer.mozilla.org/en-US/docs/Web/API/Window/storage_event). The writing tab does not receive its own event; other same-origin tabs do. Multiple tabs can otherwise keep stale Zustand state. Add a two-page regression before adopting synchronization; don't equate storage events with atomic writes or cross-device sync.
+
+## Suggested next slices
+
+1. **Baseline and CI.** Run the existing Chrome suite on the feature branch and preserve traces on failure. The baseline CI runs Vitest and the production build; browser/accessibility coverage can be added separately from screenshot captures.
+2. **Session and task reliability.** Open two same-origin pages, start a session on one, advance past the end, and verify only one completion survives reload. Then test that a stale task view cannot overwrite a newer edit. Keep date math in unit tests and multi-page behavior in Playwright.
+3. **Privacy controls.** If adding export, use an explicitly triggered local file and state which data it contains. If adding reset, require clear confirmation, scope it to Reconnect's storage key rather than `localStorage.clear()`, and verify the app and reload both show the reset state. Include a storage-unavailable case.
+4. **Device guides and mobile review.** Add short EN/AR guidance alongside the calculator or Focus Room, then verify links, long labels, mobile tap targets, keyboard traversal, and reduced motion. Keep calculator outputs framed as estimates, not automatic measurements.
