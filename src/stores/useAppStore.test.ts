@@ -25,6 +25,19 @@ describe("timestamp-based focus sessions", () => {
     useAppStore.setState({ timer: saved });
     expect(remainingAt(useAppStore.getState().timer)).toBe(1429);
   });
+  it("does not extend a running session on duplicate start", () => {
+    const { startTimer, reconcile } = useAppStore.getState();
+    startTimer();
+    const endAt = useAppStore.getState().timer.endAt!;
+    vi.setSystemTime(Date.now() + 30_000);
+    startTimer();
+    expect(useAppStore.getState().timer.endAt).toBe(endAt);
+    expect(remainingAt(useAppStore.getState().timer)).toBe(1470);
+    vi.setSystemTime(endAt);
+    startTimer();
+    reconcile();
+    expect(useAppStore.getState().sessions[0]?.endedAt).toBe(endAt);
+  });
   it("pauses and resumes without counting time spent paused", () => {
     useAppStore.getState().startTimer();
     vi.setSystemTime(Date.now() + 30_000);

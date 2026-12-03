@@ -122,14 +122,18 @@ export const useAppStore = create<AppState>()(
       setVolume: (volume) => set({ volume: clamp(volume, 0, 1) }),
       toggleSound: () =>
         set((s) => ({ notificationSound: !s.notificationSound })),
-      startTimer: () =>
-        set((s) => ({
+      startTimer: () => {
+        const { timer } = get();
+        // A duplicate start must not move the active session's deadline.
+        if (timer.running) return;
+        set({
           timer: {
-            ...s.timer,
+            ...timer,
             running: true,
-            endAt: Date.now() + s.timer.remaining * 1000,
+            endAt: Date.now() + timer.remaining * 1000,
           },
-        })),
+        });
+      },
       pauseTimer: () => {
         get().reconcile();
         set((s) => ({
