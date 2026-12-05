@@ -1362,6 +1362,50 @@ select option {
   font-size: 0.8125rem;
   color: #4c673e;
 }
+.device-guide {
+  margin-block-start: clamp(3rem, 7vw, 5.5rem);
+  padding-block-start: 1.75rem;
+  border-block-start: 1px solid var(--line);
+}
+.device-guide h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+.device-guide > p {
+  max-width: 62ch;
+  margin-block-start: 0.85rem;
+}
+.device-guide ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem 2.5rem;
+  margin-block-start: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.device-guide li {
+  min-width: 0;
+  border-block-end: 1px solid var(--line);
+  padding-block: 0.75rem 1rem;
+}
+.device-guide h3 {
+  font-size: 1.25rem;
+}
+.device-guide p {
+  color: var(--muted);
+}
+.device-guide li p {
+  margin-block-start: 0.5rem;
+}
+.device-guide .device-path {
+  color: var(--forest);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.device-guide a {
+  min-height: 44px;
+  width: fit-content;
+  margin-block-start: 0.4rem;
+}
 .balance-tips {
   margin-top: 90px;
 }
@@ -2307,6 +2351,34 @@ select option {
   color: #5f7550;
   line-height: 1.9;
   margin-top: 13px;
+}
+.progress-export {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.5rem;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  border-block-end: 1px solid var(--line);
+}
+.progress-export h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+.progress-export p {
+  max-width: 62ch;
+  color: var(--muted);
+}
+.progress-export h2 + p {
+  margin-block-start: 0.65rem;
+}
+.progress-export .button {
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+}
+.progress-export [role="status"]:not(:empty) {
+  margin-block-start: 0.5rem;
+  font-size: 0.875rem;
 }
 .team-section {
   text-align: center;

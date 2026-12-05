@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -142,6 +143,37 @@ test("inactive-tab completion is recorded once, advances to a break and restores
   );
   expect(sessions).toHaveLength(1);
 });
+test("switching modes after a delayed clock tick keeps the completed focus session", async ({
+  page,
+}) => {
+  const start = new Date("2026-12-03T10:00:00Z");
+  await page.clock.install({ time: start });
+  await page.goto("/focus-room");
+  await expect(
+    page.getByRole("button", { name: "Start focusing" }),
+  ).toBeVisible();
+  await page.clock.pauseAt(new Date(start.getTime() + 30_000));
+  await page
+    .getByRole("button", { name: "Start focusing" })
+    .dispatchEvent("click");
+  const endAt: number = await page.evaluate(
+    () =>
+      JSON.parse(localStorage.getItem("reconnect-local-v1")!).state.timer.endAt,
+  );
+  // Jump wall time without running the interval that usually settles the timer.
+  await page.clock.setSystemTime(endAt);
+  await page
+    .getByRole("button", { name: "Long break", exact: true })
+    .dispatchEvent("click");
+  const saved = await page.evaluate(() => {
+    const { sessions, timer } = JSON.parse(
+      localStorage.getItem("reconnect-local-v1")!,
+    ).state;
+    return { sessions, timer };
+  });
+  expect(saved.sessions).toMatchObject([{ endedAt: endAt, minutes: 25 }]);
+  expect(saved.timer).toMatchObject({ mode: "long", running: false });
+});
 test("challenge completes, celebrates, persists and restarts", async ({
   page,
 }) => {
@@ -183,6 +215,85 @@ test("calculator caps reclaimed time and updates arithmetic", async ({
     .getByRole("spinbutton", { name: "Daily phone usage in hours" })
     .fill("0");
   await expect(page.locator(".reclaim-result strong")).toHaveText("0 hours");
+});
+test("Digital Balance links official phone guides in English and Arabic", async ({
+  page,
+}) => {
+  await page.goto("/digital-balance");
+  const guide = page.getByRole("region", { name: "Find your screen time" });
+  await expect(guide.getByRole("link", { name: /Apple/ })).toHaveAttribute(
+    "href",
+    "https://support.apple.com/guide/iphone/set-up-screen-time-for-yourself-iphbfa595995/ios",
+  );
+  await expect(guide.getByRole("link", { name: /Google/ })).toHaveAttribute(
+    "href",
+    "https://support.google.com/android/answer/9346420",
+  );
+  await page.getByRole("button", { name: "التبديل إلى العربية" }).click();
+  await page.setViewportSize({ width: 320, height: 780 });
+  const localized = page.getByRole("region", {
+    name: "اعرف مدة استخدام هاتفك",
+  });
+  await expect(
+    localized.getByRole("link", {
+      name: /دليل الرفاهية الرقمية.*علامة تبويب جديدة/,
+    }),
+  ).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  expect(
+    await localized.evaluate((node) => node.scrollWidth <= node.clientWidth),
+  ).toBe(true);
+});
+test("About downloads local progress on demand without exporting preferences", async ({
+  page,
+}) => {
+  await page.goto("/focus-room");
+  await page
+    .getByRole("textbox", { name: "What would you like to work on?" })
+    .fill("Read one chapter");
+  await page
+    .getByRole("button", { name: "Add an intention", exact: true })
+    .click();
+  await page.goto("/about");
+  const exportSection = page.getByRole("region", {
+    name: "Keep a copy of your progress",
+  });
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    exportSection.getByRole("button", { name: "Download my progress" }).click(),
+  ]);
+  expect(download.url()).toMatch(/^blob:/);
+  expect(download.suggestedFilename()).toMatch(
+    /^reconnect-progress-\d{4}-\d{2}-\d{2}\.json$/,
+  );
+  const data = JSON.parse(await readFile(await download.path(), "utf8"));
+  expect(data).toMatchObject({
+    format: "reconnect-progress",
+    version: 1,
+    tasks: [{ title: "Read one chapter" }],
+    sessions: [],
+    savedResources: [],
+    completedChallengeDays: [],
+  });
+  expect(data).not.toHaveProperty("timer");
+  expect(data).not.toHaveProperty("language");
+  expect(data).not.toHaveProperty("phoneHours");
+  await page.getByRole("button", { name: "التبديل إلى العربية" }).click();
+  await page.setViewportSize({ width: 320, height: 780 });
+  const localized = page.getByRole("region", { name: "احتفظ بنسخة من تقدّمك" });
+  await expect(
+    localized.getByRole("button", { name: "نزّل تقدّمي" }),
+  ).toBeVisible();
+  expect(
+    await localized.evaluate((node) => node.scrollWidth <= node.clientWidth),
+  ).toBe(true);
+  await page.evaluate(() => {
+    URL.createObjectURL = () => {
+      throw new Error("Download unavailable");
+    };
+  });
+  await localized.getByRole("button", { name: "نزّل تقدّمي" }).click();
+  await expect(localized.getByRole("status")).toContainText("تعذّر إنشاء الملف");
 });
 test("corrupt local data recovers, Arabic persists and mobile navigation works", async ({
   page,
